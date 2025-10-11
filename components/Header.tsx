@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { EyeIcon, EyeSlashIcon, ListBulletIcon, LocateIcon, UserCircleIcon, ShieldCheckIcon } from './icons';
 import Logo from './Logo';
@@ -19,17 +18,17 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = ({ currentUser, currentUserRole, onLogout, onSellClick, isMapVisible, onToggleMapView, onToggleRecordList, onGetLocationClick, isLocating, onProfileClick, onDashboardClick }) => {
   return (
-    <header className="absolute top-0 left-0 right-0 z-20 bg-slate-900/50 backdrop-blur-sm">
+    <header className="absolute top-0 left-0 right-0 z-20 bg-[#1B3C53]/60 backdrop-blur-lg border-b border-[#6E8CFB]/20 shadow-lg">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">
             <Logo className="h-12 w-auto" />
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-sm text-slate-300 hidden sm:block">Welcome, {currentUser}</span>
+            <span className="text-sm font-medium text-slate-300 hidden sm:block">Welcome, {currentUser}</span>
              <button
               onClick={onProfileClick}
-              className="p-2 text-slate-300 hover:text-white hover:bg-slate-700 rounded-full transition-colors duration-200"
+              className="p-2 text-slate-300 hover:text-white bg-transparent hover:bg-[#234C6A]/70 rounded-full transition-all duration-200"
               title="My Profile"
               aria-label="View your profile and properties"
             >
@@ -38,7 +37,7 @@ const Header: React.FC<HeaderProps> = ({ currentUser, currentUserRole, onLogout,
             {currentUserRole === 'admin' && (
               <button
                 onClick={onDashboardClick}
-                className="p-2 text-amber-400 hover:text-white hover:bg-slate-700 rounded-full transition-colors duration-200"
+                className="p-2 text-amber-400 hover:text-white bg-transparent hover:bg-[#234C6A]/70 rounded-full transition-all duration-200"
                 title="Developer Dashboard"
                 aria-label="View developer dashboard"
               >
@@ -47,23 +46,23 @@ const Header: React.FC<HeaderProps> = ({ currentUser, currentUserRole, onLogout,
             )}
             <button
               onClick={onLogout}
-              className="px-3 py-2 text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 font-semibold rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-opacity-75 transition-colors duration-200"
+              className="px-4 py-2 text-sm text-slate-300 hover:text-white bg-[#234C6A]/70 hover:bg-[#34587a] font-semibold rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-[#6E8CFB] focus:ring-opacity-75 transition-all duration-200"
             >
               Logout
             </button>
-            <div className="h-6 w-px bg-slate-600"></div>
+            <div className="h-6 w-px bg-slate-600/50 mx-2"></div>
             <button
               onClick={onGetLocationClick}
               disabled={isLocating}
-              className="p-2 text-slate-300 hover:text-white hover:bg-slate-700 rounded-full transition-colors duration-200 disabled:opacity-50 disabled:cursor-wait"
+              className="p-2 text-slate-300 hover:text-white bg-transparent hover:bg-[#234C6A]/70 rounded-full transition-all duration-200 disabled:opacity-50 disabled:cursor-wait"
               title="Center on my location"
               aria-label="Center map on my current location"
             >
-              <LocateIcon className="h-6 w-6" />
+              <LocateIcon className={`h-6 w-6 ${isLocating ? 'animate-pulse' : ''}`} />
             </button>
             <button
               onClick={onToggleRecordList}
-              className="p-2 text-slate-300 hover:text-white hover:bg-slate-700 rounded-full transition-colors duration-200"
+              className="p-2 text-slate-300 hover:text-white bg-transparent hover:bg-[#234C6A]/70 rounded-full transition-all duration-200"
               title="View All Records"
               aria-label="View all land records"
             >
@@ -71,7 +70,7 @@ const Header: React.FC<HeaderProps> = ({ currentUser, currentUserRole, onLogout,
             </button>
             <button
               onClick={onToggleMapView}
-              className="p-2 text-slate-300 hover:text-white hover:bg-slate-700 rounded-full transition-colors duration-200"
+              className="p-2 text-slate-300 hover:text-white bg-transparent hover:bg-[#234C6A]/70 rounded-full transition-all duration-200"
               title={isMapVisible ? "Hide Map" : "Show Map"}
               aria-label="Toggle map visibility"
             >
@@ -79,7 +78,7 @@ const Header: React.FC<HeaderProps> = ({ currentUser, currentUserRole, onLogout,
             </button>
             <button
               onClick={onSellClick}
-              className="px-4 py-2 bg-sky-500 text-white font-semibold rounded-lg shadow-md hover:bg-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-opacity-75 transition-colors duration-200"
+              className="px-5 py-2 bg-gradient-to-br from-[#636CCB] to-[#4c54a1] text-white font-semibold rounded-lg shadow-lg hover:shadow-xl hover:from-[#737cdb] hover:to-[#5c64b1] focus:outline-none focus:ring-2 focus:ring-[#6E8CFB] focus:ring-opacity-75 transition-all duration-200 transform hover:scale-105"
             >
               Register Your Land
             </button>

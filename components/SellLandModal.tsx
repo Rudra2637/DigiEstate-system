@@ -1,4 +1,3 @@
-
 import React, { useState, useCallback, useEffect } from 'react';
 import { Property, LatLng } from '../types';
 import MapComponent from './MapComponent';
@@ -29,10 +28,11 @@ const FileInput = ({ label, id, onChange, fileName, required = false }: { label:
   <div>
     <label htmlFor={id} className="block text-sm font-medium text-slate-300">{label}</label>
     <div className="mt-1 flex items-center">
-      <label className="w-full flex items-center justify-between px-3 py-2 bg-slate-700 border border-slate-600 rounded-md shadow-sm cursor-pointer hover:bg-slate-600">
+      <label className="w-full flex items-center justify-between px-3 py-2 bg-[#1B3C53] border border-[#4A6E8A] rounded-md shadow-sm cursor-pointer hover:bg-[#234C6A] transition-colors">
         <span className={`truncate text-sm ${fileName ? 'text-white' : 'text-slate-400'}`}>
-          {fileName || `Upload ${label}...`}
+          {fileName || `Choose a file...`}
         </span>
+        <span className="text-xs font-semibold text-slate-300 bg-[#234C6A] px-2 py-1 rounded">Browse</span>
         <input id={id} name={id} type="file" className="sr-only" onChange={onChange} required={required} />
       </label>
     </div>
@@ -161,10 +161,10 @@ const SellLandModal: React.FC<SellLandModalProps> = ({ isOpen, onClose, onAddPro
   const isFormValid = currentUser && ownerContact && marketValue && surveyNumber && description && area.length >= 3 && saleDeedFile && taxReceiptFile && encumbranceCertificateFile;
 
   return (
-    <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-      <div className="bg-slate-800 rounded-lg shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col relative text-white border border-slate-600">
-        <div className="flex items-center justify-between p-4 border-b border-slate-700">
-          <h2 className="text-2xl font-bold text-sky-400">Register Land Ownership</h2>
+    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div className="bg-[#234C6A] rounded-lg shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col relative text-white border border-[#4A6E8A] animate-scaleIn">
+        <div className="flex items-center justify-between p-4 border-b border-[#4A6E8A]">
+          <h2 className="text-2xl font-bold text-[#6E8CFB]">Register Land Ownership</h2>
           <button onClick={handleClose} className="text-slate-400 hover:text-white">
             <CloseIcon />
           </button>
@@ -175,11 +175,11 @@ const SellLandModal: React.FC<SellLandModalProps> = ({ isOpen, onClose, onAddPro
           <form id="land-registration-form" onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div>
               <label htmlFor="ownerName" className="block text-sm font-medium text-slate-300">Owner's Full Name</label>
-              <input type="text" id="ownerName" value={currentUser} required disabled className="mt-1 block w-full bg-slate-600 border border-slate-500 rounded-md shadow-sm py-2 px-3 text-slate-300 cursor-not-allowed" />
+              <input type="text" id="ownerName" value={currentUser} required disabled className="mt-1 block w-full bg-[#2a3f52] border border-[#4A6E8A] rounded-md shadow-sm py-2 px-3 text-slate-300 cursor-not-allowed" />
             </div>
             <div>
               <label htmlFor="ownerContact" className="block text-sm font-medium text-slate-300">Contact Info (Email/Phone)</label>
-              <input type="text" id="ownerContact" value={ownerContact} onChange={e => setOwnerContact(e.target.value)} required className="mt-1 block w-full bg-slate-700 border border-slate-600 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-sky-500 focus:border-sky-500" />
+              <input type="text" id="ownerContact" value={ownerContact} onChange={e => setOwnerContact(e.target.value)} required className="mt-1 block w-full bg-[#1B3C53] border border-[#4A6E8A] rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-[#636CCB] focus:border-[#636CCB]" />
             </div>
              <div className="flex items-center pt-2">
                 <input
@@ -188,7 +188,7 @@ const SellLandModal: React.FC<SellLandModalProps> = ({ isOpen, onClose, onAddPro
                     type="checkbox"
                     checked={isForSale}
                     onChange={e => setIsForSale(e.target.checked)}
-                    className="h-4 w-4 rounded border-slate-500 bg-slate-700 text-sky-500 focus:ring-sky-500"
+                    className="h-4 w-4 rounded border-[#4A6E8A] bg-[#1B3C53] text-[#636CCB] focus:ring-[#636CCB]"
                 />
                 <label htmlFor="isForSale" className="ml-2 block text-sm text-slate-300">
                     List this property for sale immediately?
@@ -197,11 +197,11 @@ const SellLandModal: React.FC<SellLandModalProps> = ({ isOpen, onClose, onAddPro
             <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="marketValue" className="block text-sm font-medium text-slate-300">Market Value (₹)</label>
-                  <input type="number" id="marketValue" value={marketValue} onChange={e => setMarketValue(e.target.value)} required className="mt-1 block w-full bg-slate-700 border border-slate-600 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-sky-500 focus:border-sky-500" />
+                  <input type="number" id="marketValue" value={marketValue} onChange={e => setMarketValue(e.target.value)} required className="mt-1 block w-full bg-[#1B3C53] border border-[#4A6E8A] rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-[#636CCB] focus:border-[#636CCB]" />
                 </div>
                 <div>
                   <label htmlFor="surveyNumber" className="block text-sm font-medium text-slate-300">Survey/Plot Number</label>
-                  <input type="text" id="surveyNumber" value={surveyNumber} onChange={e => setSurveyNumber(e.target.value)} required className="mt-1 block w-full bg-slate-700 border border-slate-600 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-sky-500 focus:border-sky-500" />
+                  <input type="text" id="surveyNumber" value={surveyNumber} onChange={e => setSurveyNumber(e.target.value)} required className="mt-1 block w-full bg-[#1B3C53] border border-[#4A6E8A] rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-[#636CCB] focus:border-[#636CCB]" />
                 </div>
             </div>
 
@@ -211,13 +211,13 @@ const SellLandModal: React.FC<SellLandModalProps> = ({ isOpen, onClose, onAddPro
             
             <div>
                 <label htmlFor="keywords" className="block text-sm font-medium text-slate-300">Property Highlights (e.g., irrigated, road-facing)</label>
-                <input type="text" id="keywords" value={keywords} onChange={e => setKeywords(e.target.value)} className="mt-1 block w-full bg-slate-700 border border-slate-600 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-sky-500 focus:border-sky-500" />
+                <input type="text" id="keywords" value={keywords} onChange={e => setKeywords(e.target.value)} className="mt-1 block w-full bg-[#1B3C53] border border-[#4A6E8A] rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-[#636CCB] focus:border-[#636CCB]" />
             </div>
             <div>
               <label htmlFor="description" className="block text-sm font-medium text-slate-300">Official Description</label>
               <div className="relative">
-                <textarea id="description" value={description} onChange={e => setDescription(e.target.value)} required rows={4} className="mt-1 block w-full bg-slate-700 border border-slate-600 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-sky-500 focus:border-sky-500"></textarea>
-                <button type="button" onClick={handleGenerateDescription} disabled={isGenerating || !process.env.API_KEY} className="absolute bottom-2 right-2 flex items-center gap-1 px-2 py-1 bg-teal-500 text-white text-xs font-semibold rounded hover:bg-teal-600 disabled:bg-slate-500 disabled:cursor-not-allowed transition-colors">
+                <textarea id="description" value={description} onChange={e => setDescription(e.target.value)} required rows={4} className="mt-1 block w-full bg-[#1B3C53] border border-[#4A6E8A] rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-[#636CCB] focus:border-[#636CCB]"></textarea>
+                <button type="button" onClick={handleGenerateDescription} disabled={isGenerating || !process.env.API_KEY} className="absolute bottom-2 right-2 flex items-center gap-1 px-2 py-1 bg-[#636CCB] text-white text-xs font-semibold rounded hover:bg-[#525AC2] disabled:bg-slate-500 disabled:cursor-not-allowed transition-colors">
                     <SparklesIcon className="w-4 h-4" />
                     {isGenerating ? 'Generating...' : 'Generate with AI'}
                 </button>
@@ -238,13 +238,13 @@ const SellLandModal: React.FC<SellLandModalProps> = ({ isOpen, onClose, onAddPro
                     value={locationSearch}
                     onChange={(e) => setLocationSearch(e.target.value)}
                     placeholder="Search city, town, or address..."
-                    className="flex-grow bg-slate-700 border border-slate-600 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-sky-500 focus:border-sky-500 text-sm"
+                    className="flex-grow bg-[#1B3C53] border border-[#4A6E8A] rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-[#636CCB] focus:border-[#636CCB] text-sm"
                     aria-label="Search for a location"
                 />
                 <button
                     type="submit"
                     disabled={isSearchingLocation || !locationSearch.trim()}
-                    className="px-4 py-2 bg-sky-500 text-white font-semibold rounded-lg shadow-md hover:bg-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-400 disabled:bg-slate-500 disabled:cursor-not-allowed w-28 text-center"
+                    className="px-4 py-2 bg-[#636CCB] text-white font-semibold rounded-lg shadow-md hover:bg-[#525AC2] focus:outline-none focus:ring-2 focus:ring-[#6E8CFB] disabled:bg-slate-500 disabled:cursor-not-allowed w-28 text-center"
                 >
                     {isSearchingLocation ? 'Searching...' : 'Search'}
                 </button>
@@ -262,18 +262,18 @@ const SellLandModal: React.FC<SellLandModalProps> = ({ isOpen, onClose, onAddPro
             <button
                 type="button"
                 onClick={() => setArea([])}
-                className="w-full mt-2 px-4 py-2 bg-rose-600 text-white font-semibold rounded-lg shadow-md hover:bg-rose-700 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                className="w-full mt-2 px-4 py-2 bg-[#2a3f52] text-slate-300 font-semibold rounded-lg shadow-md hover:bg-[#34587a] focus:outline-none focus:ring-2 focus:ring-[#4A6E8A]"
             >
                 Reset Drawing
             </button>
           </div>
         </div>
         
-        <div className="p-4 border-t border-slate-700 flex justify-end">
+        <div className="p-4 border-t border-[#4A6E8A] flex justify-end">
             <button
                 type="submit"
                 form="land-registration-form"
-                className="px-6 py-2 bg-sky-500 text-white font-semibold rounded-lg shadow-md hover:bg-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-400 disabled:bg-slate-500 disabled:cursor-not-allowed"
+                className="px-6 py-2 bg-gradient-to-br from-[#636CCB] to-[#4c54a1] text-white font-semibold rounded-lg shadow-md hover:from-[#737cdb] hover:to-[#5c64b1] focus:outline-none focus:ring-2 focus:ring-[#6E8CFB] disabled:bg-slate-600 disabled:text-slate-400 disabled:cursor-not-allowed"
                 disabled={!isFormValid}
             >
                 Submit for Verification

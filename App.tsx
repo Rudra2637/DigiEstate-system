@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import Header from './components/Header';
 import MapComponent from './components/MapComponent';
@@ -9,8 +8,9 @@ import RecordListSidebar from './components/RecordListSidebar';
 import Login from './components/Login';
 import ProfilePage from './components/ProfilePage';
 import DeveloperDashboard from './components/DeveloperDashboard';
+import LandingPage from './components/LandingPage';
 import { Property, LatLng, VerificationStatus, Document, PurchaseRequest } from './types';
-import { EyeSlashIcon } from './components/icons';
+import { EyeSlashIcon, MapPinIcon } from './components/icons';
 
 // Some initial dummy data for demonstration with real LatLng for Narhe, Pune
 const initialProperties: Property[] = [
@@ -321,11 +321,11 @@ const App: React.FC = () => {
 
 
   if (!currentUser) {
-    return <Login onLogin={handleLogin} />;
+    return <LandingPage onLogin={handleLogin} />;
   }
 
   return (
-    <main className="h-screen w-screen bg-slate-900 text-white relative overflow-hidden">
+    <main className="h-screen w-screen bg-[#1B3C53] text-white relative overflow-hidden">
       <Header 
         currentUser={currentUser}
         currentUserRole={currentUserRole}
@@ -375,11 +375,14 @@ const App: React.FC = () => {
         {isMapVisible ? (
             <MapComponent properties={properties} onPropertySelect={handleSelectProperty} flyToCoords={flyToCoords} userLocation={userLocation} />
         ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center bg-slate-800 text-slate-400 p-4 text-center">
-                <EyeSlashIcon className="h-16 w-16 mb-4 text-slate-500" />
-                <h2 className="text-2xl font-bold">Map View Hidden</h2>
-                <p className="mt-2">Click the eye icon in the header to show the map.</p>
-                {isRecordListOpen && <p className="mt-2 text-sm">Close the record list to see the map again.</p>}
+            <div className="w-full h-full flex flex-col items-center justify-center bg-[#1B3C53] p-4 text-center">
+                <div className="w-40 h-40 flex items-center justify-center bg-[#234C6A]/50 rounded-full mb-6">
+                    <div className="w-32 h-32 flex items-center justify-center bg-[#234C6A] rounded-full">
+                         <EyeSlashIcon className="h-16 w-16 text-[#4A6E8A]" />
+                    </div>
+                </div>
+                <h2 className="text-2xl font-bold text-white">Map View is Hidden</h2>
+                <p className="mt-2 max-w-sm text-slate-400">Your focus is currently on another panel. Click the eye icon in the header to bring the map back into view.</p>
             </div>
         )}
          <RecordListSidebar 

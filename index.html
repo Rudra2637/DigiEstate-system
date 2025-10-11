@@ -9,6 +9,9 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
       crossorigin=""/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script type="importmap">
 {
   "imports": {
@@ -21,39 +24,84 @@
 }
 </script>
 <style>
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  }
   .property-tooltip {
-    background-color: rgba(15, 23, 42, 0.8); /* bg-slate-900/80 */
-    border: none;
-    color: #e2e8f0; /* text-slate-200 */
-    padding: 4px 8px;
-    border-radius: 4px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-    font-size: 12px;
+    background-color: rgba(27, 60, 83, 0.9);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(110, 140, 251, 0.3);
+    color: #e0e7ff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
     text-align: center;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    box-shadow: 0 4px_12px rgba(0,0,0,0.5);
     white-space: nowrap;
     text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+    font-weight: 500;
   }
   .property-tooltip b {
-    color: #7dd3fc; /* text-sky-300 */
-    font-weight: bold;
+    color: #82a2ff;
+    font-weight: 700;
     display: block;
-    font-size: 13px;
+    font-size: 14px;
+    letter-spacing: 0.5px;
   }
   .for-sale-tag {
     display: inline-block;
-    margin-top: 4px;
-    background-color: #10b981; /* emerald-500 */
-    color: white;
-    padding: 2px 6px;
-    border-radius: 10px;
-    font-size: 9px;
-    font-weight: bold;
+    margin-top: 5px;
+    background-color: #2DD4BF;
+    color: #042f2e;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 700;
     letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .bg-grid-pattern {
+    background-image: linear-gradient(rgba(110, 140, 251, 0.1) 1px, transparent 1px), linear-gradient(to right, rgba(110, 140, 251, 0.1) 1px, transparent 1px);
+    background-size: 2.5rem 2.5rem;
+  }
+  .animation-delay-400 {
+      animation-delay: 400ms;
+  }
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #234C6A;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #4A6E8A;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #636CCB;
+  }
+  /* Animations */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+  }
+  .animate-fadeInUp {
+      animation: fadeInUp 0.7s ease-out forwards;
+  }
+  .animate-scaleIn {
+      animation: scaleIn 0.3s ease-out forwards;
   }
 </style>
 </head>
-  <body class="bg-slate-900">
+  <body class="bg-[#1B3C53]">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>

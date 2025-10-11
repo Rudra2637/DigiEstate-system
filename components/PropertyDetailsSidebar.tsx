@@ -1,12 +1,11 @@
-
 import React from 'react';
 import { Property } from '../types';
 import { CloseIcon, ClockIcon, CheckCircleIcon, XCircleIcon, CurrencyRupeeIcon } from './icons';
 
 const DocumentRow = ({ label, fileName }: { label: string, fileName: string }) => (
-    <div className="flex justify-between items-center text-sm py-2 border-b border-slate-700/50">
+    <div className="flex justify-between items-center text-sm py-3 border-b border-[#234C6A]">
         <span className="text-slate-300">{label}</span>
-        <span className="font-mono text-teal-400 bg-slate-800 px-2 py-1 rounded text-xs">{fileName}</span>
+        <span className="font-mono text-teal-300 bg-[#1B3C53] px-2 py-1 rounded text-xs">{fileName}</span>
     </div>
 );
 
@@ -15,14 +14,14 @@ const VerificationStatusDisplay = ({ status, reason }: { status: Property['verif
         pending: {
             Icon: ClockIcon,
             text: 'Pending Verification',
-            color: 'text-amber-400',
+            color: 'text-amber-300',
             bgColor: 'bg-amber-400/10'
         },
         verified: {
             Icon: CheckCircleIcon,
             text: 'Ownership Record Verified',
-            color: 'text-green-400',
-            bgColor: 'bg-green-400/10'
+            color: 'text-teal-300',
+            bgColor: 'bg-teal-400/10'
         },
         rejected: {
             Icon: XCircleIcon,
@@ -66,18 +65,18 @@ const PropertyDetailsSidebar: React.FC<PropertyDetailsSidebarProps> = ({ propert
 
     switch (property.transactionStatus) {
       case 'purchase_pending':
-        return <span className="text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider bg-amber-500 text-white">Purchase Pending</span>;
+        return <span className="text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider bg-amber-500 text-black">Purchase Pending</span>;
       case 'sold':
         return <span className="text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider bg-slate-600 text-slate-200">Sold</span>;
       case 'available':
       default:
-        return <span className="text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider bg-green-500 text-white">For Sale</span>;
+        return <span className="text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider bg-teal-500 text-black">For Sale</span>;
     }
   }
 
   return (
     <div
-      className={`absolute top-0 right-0 h-full w-full sm:w-96 bg-slate-900/80 backdrop-blur-sm z-30 transition-transform duration-300 ease-in-out ${
+      className={`absolute top-0 right-0 h-full w-full sm:w-96 bg-[#1B3C53]/80 backdrop-blur-sm z-30 transition-transform duration-300 ease-in-out ${
         isVisible ? 'translate-x-0' : 'translate-x-full'
       }`}
       aria-hidden={!isVisible}
@@ -85,11 +84,11 @@ const PropertyDetailsSidebar: React.FC<PropertyDetailsSidebarProps> = ({ propert
       aria-modal="true"
       aria-labelledby="property-details-heading"
     >
-      <div className="flex flex-col h-full text-white border-l border-slate-700">
+      <div className="flex flex-col h-full text-white border-l-2 border-[#122a3d]">
         {property && (
           <>
-            <header className="flex items-center justify-between p-4 border-b border-slate-700 flex-shrink-0 gap-4">
-              <h2 id="property-details-heading" className="text-xl font-bold text-sky-400">
+            <header className="flex items-center justify-between p-4 border-b-2 border-[#122a3d] flex-shrink-0 gap-4">
+              <h2 id="property-details-heading" className="text-xl font-bold text-[#6E8CFB]">
                 Land Record Details
               </h2>
               <div className="ml-auto">
@@ -97,22 +96,22 @@ const PropertyDetailsSidebar: React.FC<PropertyDetailsSidebarProps> = ({ propert
               </div>
               <button
                 onClick={onClose}
-                className="p-1 rounded-full text-slate-400 hover:text-white hover:bg-slate-700 transition-colors flex-shrink-0"
+                className="p-1 rounded-full text-slate-400 hover:text-white hover:bg-[#234C6A] transition-colors flex-shrink-0"
                 aria-label="Close property details"
               >
                 <CloseIcon className="h-6 w-6" />
               </button>
             </header>
 
-            <div className="flex-grow p-6 space-y-6 overflow-y-auto">
+            <div className="flex-grow p-6 space-y-6 overflow-y-auto bg-[#234C6A]">
                 <div className="grid grid-cols-2 gap-4">
                     <div>
                         <h3 className="text-sm font-medium text-slate-400">Market Value (₹)</h3>
-                        <p className="text-2xl font-bold text-sky-300">₹{property.marketValue.toLocaleString('en-IN')}</p>
+                        <p className="text-2xl font-bold text-white">₹{property.marketValue.toLocaleString('en-IN')}</p>
                     </div>
                      <div>
                         <h3 className="text-sm font-medium text-slate-400">Survey Number</h3>
-                        <p className="text-2xl font-bold text-sky-300">{property.surveyNumber}</p>
+                        <p className="text-2xl font-bold text-white">{property.surveyNumber}</p>
                     </div>
                 </div>
 
@@ -121,7 +120,7 @@ const PropertyDetailsSidebar: React.FC<PropertyDetailsSidebarProps> = ({ propert
                 <p className="text-slate-200 whitespace-pre-wrap leading-relaxed">{property.description}</p>
               </div>
 
-              <div className="border-t border-slate-700 pt-6">
+              <div className="border-t border-[#4A6E8A] pt-6">
                 <h3 className="text-sm font-medium text-slate-400">Ownership Information</h3>
                 <div className="mt-2 space-y-2">
                   <div>
@@ -133,7 +132,7 @@ const PropertyDetailsSidebar: React.FC<PropertyDetailsSidebarProps> = ({ propert
                 </div>
               </div>
               
-              <div className="border-t border-slate-700 pt-6">
+              <div className="border-t border-[#4A6E8A] pt-6">
                 <h3 className="text-sm font-medium text-slate-400">Submitted Documents</h3>
                 <div className="mt-2 space-y-1">
                     <DocumentRow label="Sale Deed" fileName={property.saleDeed.fileName} />
@@ -143,7 +142,7 @@ const PropertyDetailsSidebar: React.FC<PropertyDetailsSidebarProps> = ({ propert
               </div>
             </div>
             
-            <footer className="p-4 border-t border-slate-700 flex-shrink-0 space-y-4">
+            <footer className="p-4 border-t-2 border-[#122a3d] flex-shrink-0 space-y-4 bg-[#234C6A]">
                  <VerificationStatusDisplay 
                     status={property.verificationStatus} 
                     reason={property.rejectionReason} 
@@ -153,7 +152,7 @@ const PropertyDetailsSidebar: React.FC<PropertyDetailsSidebarProps> = ({ propert
                         onClick={() => onInitiatePurchase(property)}
                         disabled={isOwner}
                         title={isOwner ? "You cannot purchase a property you already own." : "Initiate purchase process"}
-                        className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-green-600 text-white font-bold rounded-lg shadow-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-400 focus:ring-opacity-75 transition-colors duration-200 disabled:bg-slate-600 disabled:cursor-not-allowed"
+                        className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-br from-teal-500 to-cyan-600 text-white font-bold rounded-lg shadow-md hover:from-teal-600 hover:to-cyan-700 focus:outline-none focus:ring-2 focus:ring-teal-400 focus:ring-opacity-75 transition-all duration-200 transform hover:scale-105 disabled:from-slate-600 disabled:to-slate-700 disabled:cursor-not-allowed disabled:scale-100"
                     >
                         <CurrencyRupeeIcon className="h-6 w-6" />
                         Initiate Purchase

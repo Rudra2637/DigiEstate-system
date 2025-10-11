@@ -1,4 +1,3 @@
-
 import React, { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import { Property, LatLng } from '../types';
@@ -65,14 +64,14 @@ const MapComponent: React.FC<MapComponentProps> = ({
     properties.forEach(property => {
       if (property.area.length > 2) {
         const polygonStyle = {
-          color: property.isForSale ? '#10b981' : '#0ea5e9', // emerald-500 for sale, sky-500 otherwise
+          color: property.isForSale ? '#2DD4BF' : '#6E8CFB', // Teal for sale, accent blue otherwise
           weight: 3,
-          fillColor: property.isForSale ? '#10b981' : '#0ea5e9',
+          fillColor: property.isForSale ? '#2DD4BF' : '#6E8CFB',
           fillOpacity: 0.4
         };
         const hoverStyle = {
           fillOpacity: 0.6,
-          color: property.isForSale ? '#059669' : '#0284c7' // darker shades for hover
+          color: property.isForSale ? '#14B8A6' : '#636CCB' // darker shades for hover
         };
 
         const polygon = L.polygon(property.area, polygonStyle).on('click', () => {
@@ -128,8 +127,8 @@ const MapComponent: React.FC<MapComponentProps> = ({
     if (isDrawing && drawingPoints.length > 0) {
         drawingPoints.forEach(point => {
             const circle = L.circle(point, {
-                color: '#f59e0b', // amber-500
-                fillColor: '#f59e0b',
+                color: '#FBBF24', // amber-400
+                fillColor: '#FBBF24',
                 fillOpacity: 1,
                 radius: 3, // radius in meters
             });
@@ -138,7 +137,7 @@ const MapComponent: React.FC<MapComponentProps> = ({
 
         if (drawingPoints.length > 1) {
             const polyline = L.polyline(drawingPoints, {
-                color: '#f59e0b',
+                color: '#FBBF24',
                 dashArray: '5, 5',
             });
             layerGroup.addLayer(polyline);
@@ -165,8 +164,8 @@ const MapComponent: React.FC<MapComponentProps> = ({
           className: 'user-location-icon', // Empty class, styling is done in the HTML
           html: `
             <div class="relative flex justify-center items-center">
-              <div class="absolute w-6 h-6 bg-sky-500 rounded-full animate-ping opacity-75"></div>
-              <div class="relative w-4 h-4 bg-sky-400 rounded-full border-2 border-white shadow-md"></div>
+              <div class="absolute w-6 h-6 bg-[#636CCB] rounded-full animate-ping opacity-75"></div>
+              <div class="relative w-4 h-4 bg-[#6E8CFB] rounded-full border-2 border-white shadow-md"></div>
             </div>
           `,
           iconSize: [24, 24],
@@ -179,10 +178,10 @@ const MapComponent: React.FC<MapComponentProps> = ({
 
 
   return (
-    <div className="w-full h-full bg-slate-800 rounded-lg shadow-2xl overflow-hidden relative border-4 border-slate-700">
+    <div className="w-full h-full bg-[#234C6A] rounded-lg shadow-2xl overflow-hidden relative border-4 border-[#122a3d]">
        <div ref={mapContainerRef} className="w-full h-full" />
         {isDrawing && (
-            <div className="absolute top-4 left-4 bg-slate-900/70 text-white p-3 rounded-lg text-sm shadow-lg z-[1000]">
+            <div className="absolute top-4 left-4 bg-[#1B3C53]/80 backdrop-blur-sm text-white p-3 rounded-lg text-sm shadow-lg z-[1000] border border-[#6E8CFB]/30">
             <p>Click on the map to define the corners of your property.</p>
             </div>
         )}

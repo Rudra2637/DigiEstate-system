@@ -1,4 +1,3 @@
-
 import React from 'react';
 
 const Logo = ({ className }: { className?: string }) => (
@@ -10,16 +9,12 @@ const Logo = ({ className }: { className?: string }) => (
   >
     <defs>
       <linearGradient id="houseGradient" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stopColor="#0052D4" />
-        <stop offset="100%" stopColor="#43C6AC" />
-      </linearGradient>
-      <linearGradient id="landGradient" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="#9CECFB" />
-        <stop offset="100%" stopColor="#65C7F7" />
+        <stop offset="0%" stopColor="#636CCB" />
+        <stop offset="100%" stopColor="#6E8CFB" />
       </linearGradient>
        <linearGradient id="circuitGradient" x1="0.5" y1="0" x2="0.5" y2="1">
-        <stop offset="0%" stopColor="#43C6AC" />
-        <stop offset="100%" stopColor="#288f7a" />
+        <stop offset="0%" stopColor="#234C6A" />
+        <stop offset="100%" stopColor="#1B3C53" />
       </linearGradient>
        <linearGradient id="landGradientGreen" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stopColor="#96E6A1" />
@@ -48,10 +43,10 @@ const Logo = ({ className }: { className?: string }) => (
       fill="url(#houseGradient)"
     />
      {/* Window */}
-    <rect x="52" y="75" width="10" height="10" fill="#0A2C4A" />
-    <rect x="64" y="75" width="10" height="10" fill="#0A2C4A" />
-    <rect x="52" y="87" width="10" height="10" fill="#0A2C4A" />
-    <rect x="64" y="87" width="10" height="10" fill="#0A2C4A" />
+    <rect x="52" y="75" width="10" height="10" fill="#1B3C53" />
+    <rect x="64" y="75" width="10" height="10" fill="#1B3C53" />
+    <rect x="52" y="87" width="10" height="10" fill="#1B3C53" />
+    <rect x="64" y="87" width="10" height="10" fill="#1B3C53" />
 
     {/* Circuit part */}
     <path
@@ -60,17 +55,17 @@ const Logo = ({ className }: { className?: string }) => (
     />
 
     {/* Circuit Lines */}
-    <g stroke="#9CECFB" strokeWidth="1.5" fill="none" strokeLinecap="round">
+    <g stroke="#6E8CFB" strokeWidth="1.5" fill="none" strokeLinecap="round">
       {/* Left side */}
       <path d="M50,110 V 95" />
-      <circle cx="50" cy="92" r="2" fill="#9CECFB" />
+      <circle cx="50" cy="92" r="2" fill="#6E8CFB" />
       <path d="M60,110 V 100" />
-      <circle cx="60" cy="97" r="2" fill="#9CECFB" />
+      <circle cx="60" cy="97" r="2" fill="#6E8CFB" />
       <path d="M70,110 V 95" />
-      <circle cx="70" cy="92" r="2" fill="#9CECFB" />
+      <circle cx="70" cy="92" r="2" fill="#6E8CFB" />
       <path d="M45,92 H 75" />
       <path d="M40,70 H 30 V 80" />
-      <circle cx="30" cy="83" r="2" fill="#9CECFB" />
+      <circle cx="30" cy="83" r="2" fill="#6E8CFB" />
 
       {/* Right side */}
       <path d="M150,70 V 60 H 140" />
@@ -99,10 +94,10 @@ const Logo = ({ className }: { className?: string }) => (
       fontFamily="sans-serif"
       fontSize="18"
       fontWeight="bold"
-      fill="url(#landGradient)"
+      fill="#6E8CFB"
       textAnchor="middle"
     >
-      Digi<tspan fill="#43C6AC">Estate</tspan>
+      Digi<tspan fill="white">Estate</tspan>
     </text>
   </svg>
 );
