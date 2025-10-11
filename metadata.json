@@ -1,0 +1,7 @@
+{
+  "name": "DigiEstate - Digital Land Registry System",
+  "description": "A modern web-based platform designed to revolutionize land transactions by leveraging interactive mapping technology. Sellers can register and visually mark their properties, and buyers can explore and connect directly with sellers.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
