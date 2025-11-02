@@ -12,7 +12,7 @@ interface RecordListSidebarProps {
 const RecordListSidebar: React.FC<RecordListSidebarProps> = ({ properties, onPropertySelect, isOpen, onClose }) => {
   return (
     <div
-      className={`absolute top-0 left-0 h-full w-full sm:w-96 bg-[#1B3C53]/80 backdrop-blur-sm z-40 transition-transform duration-300 ease-in-out ${
+      className={`absolute top-0 left-0 h-full w-full sm:w-96 bg-[#1B3C53]/80 backdrop-blur-sm z-[1100] transition-transform duration-300 ease-in-out ${
         isOpen ? 'translate-x-0' : '-translate-x-full'
       }`}
       aria-hidden={!isOpen}

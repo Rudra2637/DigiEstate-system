@@ -18,7 +18,7 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = ({ currentUser, currentUserRole, onLogout, onSellClick, isMapVisible, onToggleMapView, onToggleRecordList, onGetLocationClick, isLocating, onProfileClick, onDashboardClick }) => {
   return (
-    <header className="absolute top-0 left-0 right-0 z-20 bg-[#1B3C53]/60 backdrop-blur-lg border-b border-[#6E8CFB]/20 shadow-lg">
+    <header className="absolute top-0 left-0 right-0 z-[1000] bg-[#1B3C53]/60 backdrop-blur-lg border-b border-[#6E8CFB]/20 shadow-lg">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">

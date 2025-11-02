@@ -12,11 +12,11 @@ const Logo = ({ className }: { className?: string }) => (
         <stop offset="0%" stopColor="#636CCB" />
         <stop offset="100%" stopColor="#6E8CFB" />
       </linearGradient>
-       <linearGradient id="circuitGradient" x1="0.5" y1="0" x2="0.5" y2="1">
+      <linearGradient id="circuitGradient" x1="0.5" y1="0" x2="0.5" y2="1">
         <stop offset="0%" stopColor="#234C6A" />
         <stop offset="100%" stopColor="#1B3C53" />
       </linearGradient>
-       <linearGradient id="landGradientGreen" x1="0" y1="0" x2="1" y2="1">
+      <linearGradient id="landGradientGreen" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stopColor="#96E6A1" />
         <stop offset="100%" stopColor="#1E824C" />
       </linearGradient>
