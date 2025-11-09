@@ -1,26 +1,31 @@
-import React, { useState } from 'react';
+import React from 'react';
 import Logo from './Logo';
-import Login from './Login';
 import { MapPinIcon, ShieldCheckIcon, CurrencyRupeeIcon } from './icons';
+import { SignedIn, SignedOut, SignInButton, SignUpButton, UserButton } from '@clerk/clerk-react';
 
-interface LandingPageProps {
-  onLogin: (username: string) => void;
-}
-
-const LandingHeader = ({ onLoginClick, onSignUpClick }: { onLoginClick: () => void, onSignUpClick: () => void }) => (
+const LandingHeader = () => (
     <header className="absolute top-0 left-0 right-0 z-30">
         <nav className="container mx-auto px-6 py-4 flex justify-between items-center">
             <div className="flex items-center">
                 <Logo className="h-12 w-auto" />
             </div>
-            <div className="flex items-center gap-4">
-                <button onClick={onLoginClick} className="text-slate-300 hover:text-white font-semibold transition-colors duration-200">
-                    Login
-                </button>
-                <button onClick={onSignUpClick} className="px-5 py-2 bg-gradient-to-br from-[#636CCB] to-[#4c54a1] text-white font-semibold rounded-lg shadow-md hover:from-[#737cdb] hover:to-[#5c64b1] focus:outline-none focus:ring-2 focus:ring-[#6E8CFB] focus:ring-opacity-75 transition-all duration-200">
+            <SignedOut>
+              <div className="flex items-center gap-4">
+                <SignInButton mode="modal">
+                  <button className="px-4 py-2 text-sm text-slate-300 hover:text-white bg-[#234C6A]/70 hover:bg-[#34587a] font-semibold rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-[#6E8CFB] focus:ring-opacity-75 transition-all duration-200">
+                    Sign In
+                  </button>
+                </SignInButton>
+                <SignUpButton mode="modal">
+                  <button className="px-4 py-2 text-sm text-white bg-[#636CCB] hover:bg-[#525AC2] font-semibold rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-[#6E8CFB] focus:ring-opacity-75 transition-all duration-200">
                     Sign Up
-                </button>
+                  </button>
+                </SignUpButton>
             </div>
+            </SignedOut>
+            <SignedIn>
+                <UserButton />
+            </SignedIn>
         </nav>
     </header>
 );
@@ -35,24 +40,16 @@ const FeatureCard = ({ icon, title, description, delay }: { icon: React.ReactNod
     </div>
 );
 
-const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
-    const [isLoginVisible, setLoginVisible] = useState(false);
-
-    const handleSignUpClick = () => {
-        // For this demo, Sign Up will also open the login modal.
-        // A real application would have a separate registration flow.
-        setLoginVisible(true);
-    };
-
+const LandingPage: React.FC = () => {
     return (
         <div className="min-h-screen bg-[#1B3C53] text-white overflow-y-auto relative">
-            <LandingHeader onLoginClick={() => setLoginVisible(true)} onSignUpClick={handleSignUpClick} />
+            <LandingHeader />
 
             {/* Hero Section */}
             <section className="relative pt-32 pb-20 sm:pt-40 sm:pb-28 text-center flex flex-col items-center justify-center overflow-hidden">
-                 <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
-                 <div className="absolute -top-20 -left-20 w-96 h-96 bg-[#636CCB]/10 rounded-full blur-3xl animate-pulse"></div>
-                 <div className="absolute -bottom-20 -right-20 w-96 h-96 bg-[#6E8CFB]/10 rounded-full blur-3xl animate-pulse animation-delay-400"></div>
+                <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
+                <div className="absolute -top-20 -left-20 w-96 h-96 bg-[#636CCB]/10 rounded-full blur-3xl animate-pulse"></div>
+                <div className="absolute -bottom-20 -right-20 w-96 h-96 bg-[#6E8CFB]/10 rounded-full blur-3xl animate-pulse animation-delay-400"></div>
                 <div className="container mx-auto px-6 relative z-10">
                     <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-4 leading-tight animate-fadeInUp opacity-0" style={{animationDelay: '100ms', animationFillMode: 'forwards'}}>
                         The Future of <span className="text-[#6E8CFB]">Digital Land Registry</span> is Here.
@@ -61,9 +58,11 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
                         DigiEstate revolutionizes land transactions with a secure, transparent, and user-friendly platform. Register, verify, and trade properties with confidence using our interactive mapping technology.
                     </p>
                     <div className="animate-fadeInUp opacity-0" style={{animationDelay: '500ms', animationFillMode: 'forwards'}}>
-                        <button onClick={() => setLoginVisible(true)} className="px-8 py-3 bg-gradient-to-br from-[#636CCB] to-[#4c54a1] text-white font-bold text-lg rounded-lg shadow-lg hover:shadow-xl hover:from-[#737cdb] hover:to-[#5c64b1] focus:outline-none focus:ring-2 focus:ring-[#6E8CFB] focus:ring-opacity-75 transition-all duration-300 transform hover:scale-105">
-                            Get Started
-                        </button>
+                        <SignInButton>
+                            <button className="px-8 py-3 bg-gradient-to-br from-[#636CCB] to-[#4c54a1] text-white font-bold text-lg rounded-lg shadow-lg hover:shadow-xl hover:from-[#737cdb] hover:to-[#5c64b1] focus:outline-none focus:ring-2 focus:ring-[#6E8CFB] focus:ring-opacity-75 transition-all duration-300 transform hover:scale-105">
+                                Get Started
+                            </button>
+                        </SignInButton>
                     </div>
                 </div>
             </section>
@@ -105,10 +104,6 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
                     <p className="text-xs mt-1">A demonstration project showcasing modern web technologies for land registry.</p>
                 </div>
             </footer>
-
-            {isLoginVisible && (
-                <Login onLogin={onLogin} onClose={() => setLoginVisible(false)} />
-            )}
         </div>
     );
 };

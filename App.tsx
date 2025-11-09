@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { SignedIn, SignedOut, useUser, Protect } from '@clerk/clerk-react';
 import Header from './components/Header';
 import MapComponent from './components/MapComponent';
 import SellLandModal from './components/SellLandModal';
 import PurchaseLandModal, { PurchaseSubmission } from './components/PurchaseLandModal';
 import PropertyDetailsSidebar from './components/PropertyDetailsSidebar';
 import RecordListSidebar from './components/RecordListSidebar';
-import Login from './components/Login';
+
 import ProfilePage from './components/ProfilePage';
 import DeveloperDashboard from './components/DeveloperDashboard';
 import LandingPage from './components/LandingPage';
@@ -43,7 +44,7 @@ const initialProperties: Property[] = [
     encumbranceCertificate: { fileName: 'EC_SN102A1.pdf', status: 'verified' },
     verificationStatus: 'verified',
   },
-   {
+  {
     id: 'prop3',
     ownerName: 'Vikram Singh',
     ownerContact: 'vikram.s@example.gov.in',
@@ -83,41 +84,15 @@ const App: React.FC = () => {
   const [isLocating, setIsLocating] = useState(false);
   const [userLocation, setUserLocation] = useState<LatLng | null>(null);
   const [flyToCoords, setFlyToCoords] = useState<LatLng | undefined>(undefined);
+  const [currentView, setCurrentView] = useState<'map' | 'profile' | 'dashboard' | 'records'>('map');
   
-  const [currentUser, setCurrentUser] = useState<string | null>(null);
-  const [currentUserRole, setCurrentUserRole] = useState<'user' | 'admin' | null>(null);
-  const [currentView, setCurrentView] = useState<'map' | 'profile' | 'dashboard'>('map');
+  const { isSignedIn, user } = useUser();
+  const currentUser = isSignedIn ? user?.username : null;
+  const currentUserRole = user?.publicMetadata.role as 'user' | 'admin' | null;
 
-  const handleLogin = (username: string) => {
-    const userRole = username.toLowerCase() === 'admin' ? 'admin' : 'user';
-    setCurrentUser(username);
-    setCurrentUserRole(userRole);
-    
-    if (userRole === 'user' && username === 'test') {
-        const testUserProperty: Property = {
-            id: 'prop_test_user',
-            ownerName: 'test',
-            ownerContact: 'test.user@example.com',
-            marketValue: 9500000,
-            surveyNumber: 'SN-TEST/99',
-            description: 'A test property assigned to the logged-in user for demonstrating the profile page functionality.',
-            area: [{lat: 18.455, lng: 73.822}, {lat: 18.456, lng: 73.823}, {lat: 18.455, lng: 73.824}, {lat: 18.454, lng: 73.823}],
-            isForSale: false,
-            saleDeed: { fileName: 'SaleDeed_TEST99.pdf', status: 'pending' },
-            taxReceipt: { fileName: 'TaxReceipt_2024_TEST99.pdf', status: 'pending' },
-            encumbranceCertificate: { fileName: 'EC_TEST99.pdf', status: 'pending' },
-            verificationStatus: 'pending',
-        };
-        setProperties(prev => [...prev.filter(p => p.ownerName !== 'test'), testUserProperty]);
-    }
-  };
-
-  const handleLogout = () => {
-    setCurrentUser(null);
-    setCurrentUserRole(null);
-    setCurrentView('map');
-    setMapVisible(true);
-  };
+  console.log('currentView:', currentView);
+  console.log('currentUserRole:', currentUserRole);
+  console.log('isMapVisible:', isMapVisible);
 
   const handleGetLocation = () => {
     if (!navigator.geolocation) {
@@ -231,13 +206,14 @@ const App: React.FC = () => {
   const handleCloseRecordList = () => {
     setRecordListOpen(false);
     setMapVisible(true);
+    setCurrentView('map');
   };
 
   const handleToggleRecordList = () => {
     if (isRecordListOpen) {
       handleCloseRecordList();
     } else {
-      setCurrentView('map');
+      setCurrentView('records');
       setMapVisible(false);
       setRecordListOpen(true);
       setSelectedProperty(null);
@@ -320,101 +296,108 @@ const App: React.FC = () => {
   };
 
 
-  if (!currentUser) {
-    return <LandingPage onLogin={handleLogin} />;
-  }
-
   return (
-    <main className="h-screen w-screen bg-[#1B3C53] text-white relative overflow-hidden">
-      <Header 
-        currentUser={currentUser}
-        currentUserRole={currentUserRole}
-        onLogout={handleLogout}
-        onSellClick={handleOpenSellModal}
-        isMapVisible={isMapVisible}
-        onToggleMapView={() => {
-            if (currentView !== 'map') {
-                setCurrentView('map');
-                setMapVisible(true);
-            } else {
-                setMapVisible(!isMapVisible);
-            }
-             if (isRecordListOpen) {
-              setRecordListOpen(false);
-            }
-        }}
-        onToggleRecordList={handleToggleRecordList}
-        onGetLocationClick={handleGetLocation}
-        isLocating={isLocating}
-        onProfileClick={() => { setCurrentView('profile'); setMapVisible(false); }}
-        onDashboardClick={() => { setCurrentView('dashboard'); setMapVisible(false); }}
-      />
-      
-      {currentView === 'profile' && (
-        <ProfilePage
-            currentUser={currentUser}
-            properties={properties.filter(p => p.ownerName === currentUser)}
-            onMarkForSale={handleMarkForSale}
-            onBackToMap={() => { setCurrentView('map'); setMapVisible(true); }}
-        />
-      )}
-      
-      {currentView === 'dashboard' && currentUserRole === 'admin' && (
-        <DeveloperDashboard
-            properties={properties}
-            onUpdateVerification={handleUpdateVerification}
-            onUpdateDocument={handleUpdateDocument}
-            onUpdateBuyerDocument={handleUpdateBuyerDocument}
-            onApproveTransfer={handleApproveTransfer}
-            onRejectPurchase={handleRejectPurchase}
-            onBackToMap={() => { setCurrentView('map'); setMapVisible(true); }}
-        />
-      )}
+    <>
+      <SignedOut>
+        <LandingPage />
+      </SignedOut>
+      <SignedIn>
+        <main className="h-screen w-screen bg-[#1B3C53] text-white relative overflow-hidden">
+          <Header 
+            onSellClick={handleOpenSellModal}
+            isMapVisible={isMapVisible}
+            onToggleMapView={() => {
+                if (currentView !== 'map') {
+                    setCurrentView('map');
+                    setMapVisible(true);
+                } else {
+                    setMapVisible(!isMapVisible);
+                }
+                if (isRecordListOpen) {
+                  setRecordListOpen(false);
+                }
+            }}
+            onToggleRecordList={handleToggleRecordList}
+            onGetLocationClick={handleGetLocation}
+            isLocating={isLocating}
+            onProfileClick={() => { setCurrentView('profile'); setMapVisible(false); }}
+            onDashboardClick={() => { setCurrentView('dashboard'); setMapVisible(false); }}
+          />
+          
+          {currentView === 'profile' && (
+            <ProfilePage
+                currentUser={currentUser}
+                properties={properties.filter(p => p.ownerName === currentUser)}
+                onMarkForSale={handleMarkForSale}
+                onBackToMap={() => { setCurrentView('map'); setMapVisible(true); }}
+            />
+          )}
+          
+          {(currentUserRole === 'admin' || currentUserRole === 'user') && currentView === 'dashboard' && (
+            <DeveloperDashboard
+                properties={properties}
+                onUpdateVerification={handleUpdateVerification}
+                onUpdateDocument={handleUpdateDocument}
+                onUpdateBuyerDocument={handleUpdateBuyerDocument}
+                onApproveTransfer={handleApproveTransfer}
+                onRejectPurchase={handleRejectPurchase}
+                onBackToMap={() => { setCurrentView('map'); setMapVisible(true); }}
+            />
+          )}
 
-      <div className={`absolute inset-0 pt-16 transition-opacity duration-300 ${currentView === 'map' ? 'opacity-100 z-10' : 'opacity-0 -z-10'}`}>
-        {isMapVisible ? (
-            <MapComponent properties={properties} onPropertySelect={handleSelectProperty} flyToCoords={flyToCoords} userLocation={userLocation} />
-        ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center bg-[#1B3C53] p-4 text-center">
-                <div className="w-40 h-40 flex items-center justify-center bg-[#234C6A]/50 rounded-full mb-6">
-                    <div className="w-32 h-32 flex items-center justify-center bg-[#234C6A] rounded-full">
-                         <EyeSlashIcon className="h-16 w-16 text-[#4A6E8A]" />
-                    </div>
-                </div>
-                <h2 className="text-2xl font-bold text-white">Map View is Hidden</h2>
-                <p className="mt-2 max-w-sm text-slate-400">Your focus is currently on another panel. Click the eye icon in the header to bring the map back into view.</p>
+          
+          {currentView === 'records' && (
+            <RecordListSidebar 
+              properties={properties}
+              isOpen={isRecordListOpen}
+              onClose={handleCloseRecordList}
+              onPropertySelect={handleSelectProperty}
+            />
+          )}
+
+          {currentView === 'map' && (
+            <div className={`absolute inset-0 pt-16 transition-opacity duration-300 ${isMapVisible ? 'opacity-100 z-10' : 'opacity-0 -z-10'}`}>
+              {isMapVisible ? (
+                  <MapComponent properties={properties} onPropertySelect={handleSelectProperty} flyToCoords={flyToCoords} userLocation={userLocation} />
+              ) : (
+                  <div className="w-full h-full flex flex-col items-center justify-center bg-[#1B3C53] p-4 text-center">
+                      <div className="w-40 h-40 flex items-center justify-center bg-[#234C6A]/50 rounded-full mb-6">
+                          <div className="w-32 h-32 flex items-center justify-center bg-[#234C6A] rounded-full">
+                            <EyeSlashIcon className="h-16 w-16 text-[#4A6E8A]" />
+                          </div>
+                      </div>
+                      <h2 className="text-2xl font-bold text-white">Map View is Hidden</h2>
+                      <p className="mt-2 max-w-sm text-slate-400">Your focus is currently on another panel. Click the eye icon in the header to bring the map back into view.</p>
+                  </div>
+              )}
+
+
+                <PropertyDetailsSidebar
+                  property={selectedProperty}
+                  onClose={handleCloseSidebar}
+                  currentUser={currentUser}
+                  onInitiatePurchase={handleOpenPurchaseModal}
+                />
             </div>
-        )}
-         <RecordListSidebar 
-            properties={properties}
-            isOpen={isRecordListOpen}
-            onClose={handleCloseRecordList}
-            onPropertySelect={handleSelectProperty}
-          />
+          )}
 
-          <PropertyDetailsSidebar
-            property={selectedProperty}
-            onClose={handleCloseSidebar}
+          <SellLandModal
+            isOpen={isSellModalOpen}
+            onClose={handleCloseModal}
+            onAddProperty={handleAddProperty}
             currentUser={currentUser}
-            onInitiatePurchase={handleOpenPurchaseModal}
           />
-      </div>
-
-      <SellLandModal
-        isOpen={isSellModalOpen}
-        onClose={handleCloseModal}
-        onAddProperty={handleAddProperty}
-        currentUser={currentUser}
-      />
-      
-      <PurchaseLandModal
-        isOpen={isPurchaseModalOpen}
-        onClose={handleClosePurchaseModal}
-        onSubmitPurchase={handleSubmitPurchaseRequest}
-        currentUser={currentUser}
-        property={propertyToPurchase}
-      />
-    </main>
+          
+          <PurchaseLandModal
+            isOpen={isPurchaseModalOpen}
+            onClose={handleClosePurchaseModal}
+            onSubmitPurchase={handleSubmitPurchaseRequest}
+            currentUser={currentUser}
+            property={propertyToPurchase}
+          />
+        </main>
+      </SignedIn>
+    </>
   );
 };
 

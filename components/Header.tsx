@@ -1,11 +1,9 @@
 import React from 'react';
 import { EyeIcon, EyeSlashIcon, ListBulletIcon, LocateIcon, UserCircleIcon, ShieldCheckIcon } from './icons';
 import Logo from './Logo';
+import { useUser, SignOutButton } from '@clerk/clerk-react';
 
 interface HeaderProps {
-  currentUser: string;
-  currentUserRole: 'user' | 'admin' | null;
-  onLogout: () => void;
   onSellClick: () => void;
   isMapVisible: boolean;
   onToggleMapView: () => void;
@@ -16,7 +14,10 @@ interface HeaderProps {
   onDashboardClick: () => void;
 }
 
-const Header: React.FC<HeaderProps> = ({ currentUser, currentUserRole, onLogout, onSellClick, isMapVisible, onToggleMapView, onToggleRecordList, onGetLocationClick, isLocating, onProfileClick, onDashboardClick }) => {
+const Header: React.FC<HeaderProps> = ({ onSellClick, isMapVisible, onToggleMapView, onToggleRecordList, onGetLocationClick, isLocating, onProfileClick, onDashboardClick }) => {
+  const { user } = useUser();
+  const currentUserRole = user?.publicMetadata.role as 'user' | 'admin' | null;
+
   return (
     <header className="absolute top-0 left-0 right-0 z-20 bg-[#1B3C53]/60 backdrop-blur-lg border-b border-[#6E8CFB]/20 shadow-lg">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -25,8 +26,8 @@ const Header: React.FC<HeaderProps> = ({ currentUser, currentUserRole, onLogout,
             <Logo className="h-12 w-auto" />
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-sm font-medium text-slate-300 hidden sm:block">Welcome, {currentUser}</span>
-             <button
+            <span className="text-sm font-medium text-slate-300 hidden sm:block">Welcome, {user?.username}</span>
+            <button
               onClick={onProfileClick}
               className="p-2 text-slate-300 hover:text-white bg-transparent hover:bg-[#234C6A]/70 rounded-full transition-all duration-200"
               title="My Profile"
@@ -34,7 +35,7 @@ const Header: React.FC<HeaderProps> = ({ currentUser, currentUserRole, onLogout,
             >
               <UserCircleIcon className="h-6 w-6" />
             </button>
-            {currentUserRole === 'admin' && (
+            {(currentUserRole === 'admin' || currentUserRole === 'user') && (
               <button
                 onClick={onDashboardClick}
                 className="p-2 text-amber-400 hover:text-white bg-transparent hover:bg-[#234C6A]/70 rounded-full transition-all duration-200"
@@ -44,12 +45,13 @@ const Header: React.FC<HeaderProps> = ({ currentUser, currentUserRole, onLogout,
                 <ShieldCheckIcon className="h-6 w-6" />
               </button>
             )}
-            <button
-              onClick={onLogout}
-              className="px-4 py-2 text-sm text-slate-300 hover:text-white bg-[#234C6A]/70 hover:bg-[#34587a] font-semibold rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-[#6E8CFB] focus:ring-opacity-75 transition-all duration-200"
-            >
-              Logout
-            </button>
+            <SignOutButton>
+              <button
+                className="px-4 py-2 text-sm text-slate-300 hover:text-white bg-[#234C6A]/70 hover:bg-[#34587a] font-semibold rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-[#6E8CFB] focus:ring-opacity-75 transition-all duration-200"
+              >
+                Logout
+              </button>
+            </SignOutButton>
             <div className="h-6 w-px bg-slate-600/50 mx-2"></div>
             <button
               onClick={onGetLocationClick}
